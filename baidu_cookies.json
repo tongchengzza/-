@@ -1,0 +1,42 @@
+[
+  {
+    "name": "csrfToken",
+    "value": "XLCrZuk72YeW6LTIWEwOd4Fv",
+    "domain": "pan.baidu.com",
+    "path": "/",
+    "expires": -1,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "newlogin",
+    "value": "1",
+    "domain": ".baidu.com",
+    "path": "/",
+    "expires": 1777182681.018951,
+    "httpOnly": true,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "BAIDUID",
+    "value": "807347C0BEA3563D31ECF4B24FC536B4:FG=1",
+    "domain": ".baidu.com",
+    "path": "/",
+    "expires": 1806126681.019024,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "BAIDUID_BFESS",
+    "value": "807347C0BEA3563D31ECF4B24FC536B4:FG=1",
+    "domain": ".baidu.com",
+    "path": "/",
+    "expires": 1806126681.019092,
+    "httpOnly": false,
+    "secure": true,
+    "sameSite": "None"
+  }
+]

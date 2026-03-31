@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Vue Test</title>
+</head>
+<body>
+    <div id="app">
+        <h1>{{ message }}</h1>
+        <input v-model="message" placeholder="Type something">
+        <button @click="doSearch">Search</button>
+        <p>Result: {{ result }}</p>
+    </div>
+    
+    <script src="/static/themes/vendor/vue.global.prod.js?v=20260208-r2"></script>
+    <script src="/static/admin/js/axios.min.js"></script>
+    <script>
+        const { createApp, ref } = Vue;
+        createApp({
+            setup() {
+                const message = ref('Hello');
+                const result = ref('');
+                const doSearch = () => {
+                    result.value = 'Searching...';
+                    setTimeout(() => {
+                        result.value = 'Done!';
+                    }, 1000);
+                };
+                return { message, result, doSearch };
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

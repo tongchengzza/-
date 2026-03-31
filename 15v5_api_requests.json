@@ -1,0 +1,72 @@
+[
+  {
+    "url": "https://www.15v5.com/",
+    "method": "GET",
+    "post_data": null
+  },
+  {
+    "url": "https://www.15v5.com/themes/btlm-V96/bundle-v96.css?v=20260208-r2",
+    "method": "GET",
+    "post_data": null
+  },
+  {
+    "url": "https://www.15v5.com/themes/btlm-V96/bundle.js?v=20260208-r2",
+    "method": "GET",
+    "post_data": null
+  },
+  {
+    "url": "https://www.15v5.com/api/security/notice",
+    "method": "GET",
+    "post_data": null
+  },
+  {
+    "url": "https://www.15v5.com/api/frontend/home?theme=btlm-V96",
+    "method": "GET",
+    "post_data": null
+  },
+  {
+    "url": "https://www.15v5.com/api/frontend/ranking?channel=%E7%9F%AD%E5%89%A7&limit=120",
+    "method": "GET",
+    "post_data": null
+  },
+  {
+    "url": "https://www.15v5.com/api/frontend/keywords/blocked?theme=btlm-V96",
+    "method": "GET",
+    "post_data": null
+  },
+  {
+    "url": "https://www.15v5.com/api/frontend/tg/image-proxy",
+    "method": "GET",
+    "post_data": null
+  },
+  {
+    "url": "https://www.15v5.com/api/frontend/search?q=%E6%88%98%E7%8B%BC&theme=btlm-V96&limit=200",
+    "method": "GET",
+    "post_data": null
+  },
+  {
+    "url": "https://www.15v5.com/themes/btlm/disk-icons/quark.webp",
+    "method": "GET",
+    "post_data": null
+  },
+  {
+    "url": "https://www.15v5.com/api/frontend/search/poll?id=18a09fad6c33eba071a148b2fad99cf5&theme=btlm-V96&limit=600",
+    "method": "GET",
+    "post_data": null
+  },
+  {
+    "url": "https://www.15v5.com/themes/btlm/disk-icons/xunlei.webp",
+    "method": "GET",
+    "post_data": null
+  },
+  {
+    "url": "https://www.15v5.com/themes/btlm/disk-icons/baidu.webp",
+    "method": "GET",
+    "post_data": null
+  },
+  {
+    "url": "https://www.15v5.com/api/frontend/search/poll?id=18a09fad6c33eba071a148b2fad99cf5&theme=btlm-V96&limit=600",
+    "method": "GET",
+    "post_data": null
+  }
+]

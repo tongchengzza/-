@@ -1,0 +1,17 @@
+<?php
+/**
+ * 测试 API
+ */
+
+$ch = curl_init();
+curl_setopt($ch, CURLOPT_URL, 'http://127.0.0.1/api/tool/Qsearch');
+curl_setopt($ch, CURLOPT_POST, true);
+curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode(['title'=>'test']));
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+$r = curl_exec($ch);
+curl_close($ch);
+
+$data = json_decode($r, true);
+echo "Count: " . count($data['data'] ?? []) . "\n";

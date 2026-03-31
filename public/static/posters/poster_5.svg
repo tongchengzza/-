@@ -1,0 +1,21 @@
+<svg width="300" height="400" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="bg5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E74C3C;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E74C3C;stop-opacity:0.6" />
+    </linearGradient>
+    <linearGradient id="glass5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.3" />
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0.1" />
+    </linearGradient>
+  </defs>
+  <rect width="300" height="400" fill="url(#bg5)"/>
+  <rect x="0" y="0" width="300" height="400" fill="url(#bg5)" rx="0" ry="0"/>
+  <rect x="15" y="15" width="270" height="270" fill="url(#glass5)" rx="12" ry="12"/>
+  <text x="150" y="80" font-family="Microsoft YaHei, Arial" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle">短剧</text>
+  <polygon points="150,95 158,110 142,110" fill="#FFFFFF" opacity="0.8"/>
+  <text x="150" y="140" font-family="Microsoft YaHei, Arial" font-size="32" font-weight="bold" fill="#FFFFFF" text-anchor="middle">总裁的替身前妻</text>
+  <rect x="80" y="300" width="140" height="40" rx="20" ry="20" fill="rgba(255,255,255,0.2)"/>
+  <text x="150" y="328" font-family="Microsoft YaHei, Arial" font-size="16" fill="#FFFFFF" text-anchor="middle">▶ 点击观看</text>
+  <text x="150" y="380" font-family="Microsoft YaHei, Arial" font-size="12" fill="#FFFFFF" text-anchor="middle" opacity="0.7">2025热播</text>
+</svg>

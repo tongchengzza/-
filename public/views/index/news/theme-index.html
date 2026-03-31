@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" translate="no">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google" content="notranslate" />
+    <title>{$seo_title}</title>
+    <meta name="keywords" content="{$seo_keywords}" />
+    <meta name="description" content="{$seo_description}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{$seo_title}" />
+    <meta property="og:description" content="{$seo_description}" />
+    <meta property="og:site_name" content="{$config.app_name}" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta name="twitter:card" content="summary" />
+    
+    <!-- Theme CSS -->
+    <link rel="preload" as="style" href="__STATIC__/themes/btlm-v96.css?v=20260208-r2" />
+    <link rel="stylesheet" href="__STATIC__/themes/btlm-v96.css?v=20260208-r2" />
+    
+    <!-- Vue 3 -->
+    <script src="__STATIC__/themes/vendor/vue.global.prod.js?v=20260208-r2"></script>
+    <!-- Element Plus -->
+    <script src="__STATIC__/themes/vendor/element-plus.min.js?v=20260208-r2"></script>
+    <!-- App -->
+    <script src="__STATIC__/themes/app.js?v=20260208-r2"></script>
+    
+    <!-- Iconfont -->
+    <link rel="stylesheet" href="__STATIC__/news/common/static/css/app.css">
+    
+    <style>
+        :root {
+            --theme-color: {$config.home_color|default='#3e3e3e'};
+            --theme-theme: {$config.home_theme|default='#133ab3'};
+            --theme-background: {$config.home_background|default='#fafafa'};
+            --theme-other_background: {$config.other_background|default='#ffffff'};
+        }
+        
+        /* 保留原有样式覆盖 */
+        body {
+            font-family: v-sans, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* 导航栏样式 */
+        .headerBox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 68px;
+            z-index: 99;
+            background: var(--theme-other_background);
+            box-shadow: 0 3px 5px rgba(214, 214, 214, .22);
+        }
+        
+        .headerBox .box {
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+        
+        .headerBox .logoBox {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .headerBox .logoBox .logo {
+            height: 43px;
+        }
+        
+        .headerBox .logoBox .title {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--theme-color);
+        }
+        
+        .headerBox .navs {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .headerBox .navs a {
+            color: var(--theme-color);
+            text-decoration: none;
+            padding: 4px 0;
+        }
+        
+        .headerBox .navs a:hover {
+            color: var(--theme-theme);
+        }
+        
+        /* 搜索框 */
+        .search-wrapper {
+            flex: 1;
+            max-width: 400px;
+            margin: 0 15px;
+        }
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--theme-background);
+            border: 1px solid var(--theme-color);
+            border-radius: 40px;
+            padding: 0 20px;
+            height: 40px;
+            opacity: 0.05;
+        }
+        
+        .search-box input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: 16px;
+            color: var(--theme-color);
+            outline: none;
+        }
+        
+        .search-box .search-btn {
+            color: var(--theme-theme);
+            font-size: 26px;
+            cursor: pointer;
+        }
+        
+        /* 主要内容区 */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 20px 40px;
+            min-height: calc(100vh - 180px);
+        }
+        
+        /* 搜索区域 */
+        .homeBox {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .homeBox .logoBox {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .homeBox .logoBox .logo {
+            height: 68px;
+        }
+        
+        .homeBox .logoBox .title {
+            font-size: 30px;
+            font-weight: bold;
+        }
+        
+        .homeBox .subTitle {
+            opacity: 0.6;
+            margin-bottom: 20px;
+        }
+        
+        /* 搜索框大号 */
+        .big-search {
+            max-width: 680px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            background: var(--theme-other_background);
+            box-shadow: 0 4px 10px rgba(225, 225, 225, 0.3);
+            border-radius: 54px;
+            height: 54px;
+            padding: 0 24px;
+        }
+        
+        .big-search input {
+            flex: 1;
+            height: 100%;
+            border: none;
+            background: transparent;
+            font-size: 18px;
+            color: var(--theme-color);
+            outline: none;
+        }
+        
+        .big-search .btn {
+            color: var(--theme-theme);
+            font-size: 26px;
+            cursor: pointer;
+        }
+        
+        /* 排行榜区块 */
+        .rank-section {
+            margin-bottom: 30px;
+        }
+        
+        .rank-block {
+            background: var(--theme-other_background);
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(225, 225, 225, 0.3);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .rank-block .nav {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--theme-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .rank-block .nav img {
+            width: 24px;
+            height: 24px;
+        }
+        
+        .rank-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        
+        .rank-item {
+            width: 130px;
+            text-align: center;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        
+        .rank-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .rank-item .img {
+            width: 100%;
+            height: 180px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #f5f5f5;
+            margin-bottom: 10px;
+        }
+        
+        .rank-item .img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .rank-item .img span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            color: #ccc;
+            font-size: 14px;
+        }
+        
+        .rank-item p {
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            color: var(--theme-color);
+            margin: 0;
+        }
+        
+        /* 底部 */
+        .footerBox {
+            text-align: center;
+            padding: 30px 20px 20px;
+            color: var(--theme-color);
+            opacity: 0.78;
+        }
+        
+        /* Vue app */
+        #app {
+            position: relative;
+            z-index: 9;
+        }
+        
+        [v-cloak] {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="app" v-cloak>
+        <!-- 导航栏 -->
+        <div class="headerBox">
+            <div class="box">
+                <div class="logoBox">
+                    {notempty name="config.logo"}
+                    <img class="logo" src="{$config.logo}" alt="{$config.app_description}">
+                    {/notempty}
+                    {if condition="$config.app_name && $config.app_name_hide!=1"}
+                    <span class="title">{$config.app_name}</span>
+                    {/if}
+                </div>
+                <div class="navs">
+                    <a href="/">首页</a>
+                    <a href="/s/最新.html">最新</a>
+                    <a href="/s/热门.html">热门</a>
+                </div>
+                <div class="search-wrapper">
+                    <div class="search-box">
+                        <input type="text" placeholder="输入关键字进行搜索" @keyup.enter="doSearch" v-model="keyword">
+                        <i class="iconfont icon-sousuo search-btn" @click="doSearch"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 主要内容 -->
+        <div class="main-content">
+            <!-- 搜索区域 -->
+            <div class="homeBox">
+                <div class="logoBox">
+                    {notempty name="config.logo"}
+                    <img class="logo" src="{$config.logo}" alt="{$config.app_description}">
+                    {/notempty}
+                    {notempty name="config.app_name"}
+                    <span class="title">{$config.app_name}</span>
+                    {/notempty}
+                </div>
+                {notempty name="config.app_subname"}
+                <div class="subTitle">{$config.app_subname}</div>
+                {/notempty}
+                <div class="big-search">
+                    <input type="text" placeholder="输入关键字进行搜索" @keyup.enter="doSearch" v-model="keyword">
+                    <i class="iconfont icon-sousuo btn" @click="doSearch"></i>
+                </div>
+            </div>
+            
+            <!-- 排行榜 -->
+            <div class="home">
+                {volist name="hotList" id="vo"}
+                <div class="rank-block">
+                    <div class="nav">
+                        {notempty name="vo.image"}
+                        <img src="{$vo.image}" alt="{$vo.name}">
+                        {/notempty}
+                        <a href="/s/{$vo.name}.html">{$vo.name}</a>
+                    </div>
+                    <div class="rank-list">
+                        {volist name="vo.list" id="vos"}
+                        <a href="/detail/{$vos.id}.html" class="rank-item">
+                            <div class="img">
+                                {if isset($vos.src) && $vos.src != ''}
+                                <img src="{$vos.src}" alt="{$vos.title}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                                <span style="display:none;">{$vos.title|mb_substr=0,8,'utf-8'}</span>
+                                {else}
+                                <span>{$vos.title|mb_substr=0,8,'utf-8'}</span>
+                                {/if}
+                            </div>
+                            <p>{$vos.title}</p>
+                        </a>
+                        {/volist}
+                    </div>
+                </div>
+                {/volist}
+            </div>
+        </div>
+        
+        <!-- 底部 -->
+        <div class="footerBox">
+            <p>© {$config.app_name} 版权所有 | {$config.app_description}</p>
+        </div>
+    </div>
+    
+    <script>
+        const { createApp, ref } = Vue;
+        
+        const app = createApp({
+            setup() {
+                const keyword = ref('');
+                
+                const doSearch = () => {
+                    if (keyword.value.trim()) {
+                        window.location.href = '/s/' + encodeURIComponent(keyword.value) + '.html';
+                    }
+                };
+                
+                return {
+                    keyword,
+                    doSearch
+                };
+            }
+        });
+        
+        app.use(ElementPlus);
+        app.mount('#app');
+    </script>
+    
+    {$config.seo_statistics|raw}
+</body>
+</html>

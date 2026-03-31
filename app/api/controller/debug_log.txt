@@ -1,0 +1,34 @@
+callExternalApis: Found 3 APIs
+callExternalApis: Found 3 APIs
+Processing API: 15v5短剧搜索 - https://www.15v5.com/api/frontend/search?q={keyword}&theme=btlm-V96&limit=200
+httpGet: URL=https://www.15v5.com/api/frontend/search?q=%3F%3Fdebug&theme=btlm-V96&limit=200
+httpGet: URL=https://www.15v5.com/api/frontend/search?q=%3F%3Fdebug&theme=btlm-V96&limit=200
+  http_code=403, response_len=36, error=
+callExternalApis: Found 3 APIs
+Processing API: 15v5短剧搜索 - https://www.15v5.com/api/frontend/search?q={keyword}&theme=btlm-V96&limit=200
+  Response length: 0
+callExternalApis: Found 3 APIs
+Processing API: 15v5短剧搜索 - https://www.15v5.com/api/frontend/search?q={keyword}&theme=btlm-V96&limit=200
+  Response length: 0
+  EMPTY RESPONSE
+callExternalApis: Found 3 APIs
+Processing API: 15v5短剧搜索 - https://www.15v5.com/api/frontend/search?q={keyword}&theme=btlm-V96&limit=200
+  Response length: 0
+  EMPTY RESPONSE
+Skipping 随意: local API
+callExternalApis: Found 3 APIs
+Processing API: 15v5短剧搜索 - https://www.15v5.com/api/frontend/search?q={keyword}&theme=btlm-V96&limit=200
+  Response length: 0
+  EMPTY RESPONSE
+Skipping 随意: local API
+Skipping 随意1: local API
+callExternalApis: Found 3 APIs
+Processing API: 15v5短剧搜索 - https://www.15v5.com/api/frontend/search?q={keyword}&theme=btlm-V96&limit=200
+  Response length: 0
+  EMPTY RESPONSE
+Skipping 随意: local API
+Skipping 随意1: local API
+After API loop, results count: 0
+httpGet: URL=http://127.0.0.1/api/15v5.php?q=%3F%3Fdebug&limit=10
+httpGet: URL=http://127.0.0.1/api/15v5.php?q=%3F%3Fdebug&limit=10
+  http_code=200, response_len=324, error=
